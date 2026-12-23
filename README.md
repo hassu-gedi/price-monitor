@@ -44,10 +44,11 @@ Output from our runs is in `evidence/`.
 ## Member contributions
 | Member | Database contribution | Test |
 |---|---|---|
-| (name) | schema, constraints, import: `sql/01_schema.sql`, `app/importer.py` | `tests/test_import.py` |
-| (name) | reports and group rule: `app/reports.sql` | `tests/test_reports.py` |
-| (name) | review workflow, triggers, locking: `app/cases.py` | `tests/test_workflow.py` |
-| (name) | roles, index plan, restore: `sql/02_roles.sql`, `scripts/` | `tests/test_access.py` |
+| Hasset Gedion Ayalew | schema, constraints and import: `sql/01_schema.sql, app/importer.py` | `tests/test_import.py` |
+| Muktar Mama Ibrahim | reports and group rule: `app/reports.sql` | `tests/test_reports.py` |
+| Oliyad Shiferaw Zewdie | review workflow, triggers and locking: `app/cases.py, triggers in sql/01_schema.sql` | `tests/test_workflow.py` |
+| Tsion Mulat Beyene | roles, query plan and restore: `sql/02_roles.sql, scripts/` | `tests/test_access.py` |
+| Mustefa Nuguse Bone | command line application: `app/cli.py` | `tests/test_cli.py` |
 
 ## Data credit
 World Food Programme Price Database via HDX, CC BY 3.0 IGO. See `data/Data_Source.txt`.
