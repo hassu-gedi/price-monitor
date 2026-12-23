@@ -1,0 +1,140 @@
+=== rule
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+first_complete_month  run_start  run_end  missing_detail                                                                                  first_price  second_price  first_flag  second_flag  first_obs  second_obs
+--------------------  ---------  -------  ----------------------------------------------------------------------------------------------  -----------  ------------  ----------  -----------  ---------  ----------
+2025-04               2025-01    2025-03  2025-01 (first market missing), 2025-02 (first market missing), 2025-03 (first market missing)  280          280           actual      actual       49700      49840     
+
+Trace with: history --market 479  and  history --market 468
+=== history
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+month    price  priceflag  obs_id  status 
+-------  -----  ---------  ------  -------
+2025-01  -      -          -       missing
+2025-02  -      -          -       missing
+2025-03  -      -          -       missing
+2025-04  280    actual     49700   ok     
+2025-05  300    actual     50387   ok     
+2025-06  300    actual     51240   ok     
+2025-07  310    actual     52068   ok     
+2025-08  320    actual     52821   ok     
+2025-09  330    actual     53681   ok     
+2025-10  325    actual     54436   ok     
+2025-11  340    actual     55116   ok     
+2025-12  340    actual     55842   ok     
+=== history --market 468
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+month    price  priceflag  obs_id  status
+-------  -----  ---------  ------  ------
+2025-01  240    actual     47569   ok    
+2025-02  250    actual     48447   ok    
+2025-03  280    actual     49227   ok    
+2025-04  280    actual     49840   ok    
+2025-05  300    actual     50527   ok    
+2025-06  300    actual     51388   ok    
+2025-07  300    actual     52215   ok    
+2025-08  310    actual     52967   ok    
+2025-09  310    actual     53813   ok    
+2025-10  310    actual     54567   ok    
+2025-11  330    actual     55259   ok    
+2025-12  340    actual     55986   ok    
+=== compare
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+month    first_price  second_price  difference  first_flag  second_flag  first_obs  second_obs
+-------  -----------  ------------  ----------  ----------  -----------  ---------  ----------
+2025-04  280          280           0           actual      actual       49700      49840     
+2025-05  300          300           0           actual      actual       50387      50527     
+2025-06  300          300           0           actual      actual       51240      51388     
+2025-07  310          300           10          actual      actual       52068      52215     
+2025-08  320          310           10          actual      actual       52821      52967     
+2025-09  330          310           20          actual      actual       53681      53813     
+2025-10  325          310           15          actual      actual       54436      54567     
+2025-11  340          330           10          actual      actual       55116      55259     
+2025-12  340          340           0           actual      actual       55842      55986     
+
+matched months: 9
+excluded months:
+excluded_month
+--------------
+2025-01       
+2025-02       
+2025-03       
+=== coverage
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+market_id  market                   months_with_price  actual  aggregate  actual_aggregate
+---------  -----------------------  -----------------  ------  ---------  ----------------
+463        Beddenno                 12                 12      0          0               
+470        Bedessa                  12                 12      0          0               
+3077       Chiro                    12                 12      0          0               
+464        Deder                    12                 12      0          0               
+3663       Ginnir                   12                 12      0          0               
+3667       Girawa                   12                 12      0          0               
+3652       Gohatsiyon/GebreGuracha  12                 12      0          0               
+3076       Haromaya                 12                 12      0          0               
+10277      Kurfa Chelle             12                 12      0          0               
+3665       Mechara                  12                 12      0          0               
+483        Robe                     12                 12      0          0               
+10520      Shalla                   12                 12      0          0               
+488        Shashemene               12                 12      0          0               
+468        Wolenchiti               12                 12      0          0               
+10521      Fedis                    11                 11      0          0               
+3654       Moyale                   11                 11      0          0               
+479        Yabelo                   9                  9       0          0               
+3660       Negele                   8                  8       0          0               
+481        Ambo                     0                  0       0          0               
+10264      Arba                     0                  0       0          0               
+10271      Asebot                   0                  0       0          0               
+491        Assela                   0                  0       0          0               
+6520       Babile (E. HARERGE)      0                  0       0          0               
+10680      Babili                   0                  0       0          0               
+11360      Babo Gambel              0                  0       0          0               
+10263      Baka Kubi                0                  0       0          0               
+10274      Bisidimo                 0                  0       0          0               
+10265      Boke Gudo                0                  0       0          0               
+10266      Boke Tiqo                0                  0       0          0               
+10275      Boko                     0                  0       0          0               
+11354      Boneya Boshe             0                  0       0          0               
+10270      Buraysa                  0                  0       0          0               
+10279      Chelenko                 0                  0       0          0               
+10278      Dawe                     0                  0       0          0               
+471        Delo                     0                  0       0          0               
+11367      Delo Mena                0                  0       0          0               
+11364      Dera                     0                  0       0          0               
+514        Derashe                  0                  0       0          0               
+11366      Dhidhesa                 0                  0       0          0               
+3063       Eteya                    0                  0       0          0               
+10276      Fachatu                  0                  0       0          0               
+10267      Gadullo                  0                  0       0          0               
+11355      Gobu Sayo                0                  0       0          0               
+8255       Goljano                  0                  0       0          0               
+515        Gordamole                0                  0       0          0               
+11353      Gura Dhamole             0                  0       0          0               
+11358      Haro Limu                0                  0       0          0               
+11363      Hidhabu Abote            0                  0       0          0               
+11361      Jargeda Jarte            0                  0       0          0               
+486        Jimma                    0                  0       0          0               
+11365      Jimma Town               0                  0       0          0               
+8258       Karsadula                0                  0       0          0               
+494        Kersa                    0                  0       0          0               
+10280      Kulubi                   0                  0       0          0               
+10262      Ljafara                  0                  0       0          0               
+495        Merti                    0                  0       0          0               
+10268      Micheta                  0                  0       0          0               
+10272      Miesso                   0                  0       0          0               
+512        Nazareth                 0                  0       0          0               
+499        Nekempt                  0                  0       0          0               
+8247       Qubi                     0                  0       0          0               
+10269      Sakina                   0                  0       0          0               
+8248       Salahad                  0                  0       0          0               
+11359      Sasiga                   0                  0       0          0               
+11356      Sibu Sire                0                  0       0          0               
+11357      Wayu Tuka                0                  0       0          0               
+10273      Weltane                  0                  0       0          0               
+11362      Wera Jarso               0                  0       0          0               
+500        Woliso                   0                  0       0          0               
+501        Ziway                    0                  0       0          0               
+=== changes
+series: commodity 96, unit L, Retail, ETB; flags included: actual; 2025-01 to 2025-12
+large change: at least 10.0% from the previous calendar month
+market      from_month  to_month  prev_price  price  change  pct    priceflag  prev_obs  obs_id
+----------  ----------  --------  ----------  -----  ------  -----  ---------  --------  ------
+Wolenchiti  2025-02     2025-03   250         280    30      12.00  actual     48447     49227 

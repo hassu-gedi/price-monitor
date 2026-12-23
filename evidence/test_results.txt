@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/pm
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0
+collecting ... collected 15 items
+
+tests/test_access.py::test_analyst_reads_but_cannot_write_reviews PASSED [  6%]
+tests/test_access.py::test_reviewer_limits PASSED                        [ 13%]
+tests/test_access.py::test_reviewer_can_file_and_resolve PASSED          [ 20%]
+tests/test_access.py::test_importer_cannot_review PASSED                 [ 26%]
+tests/test_import.py::test_second_import_preserves_data_and_history PASSED [ 33%]
+tests/test_import.py::test_duplicate_and_invalid_rows_are_rejected PASSED [ 40%]
+tests/test_reports.py::test_group_rule_on_assigned_data PASSED           [ 46%]
+tests/test_reports.py::test_history_and_comparison_agree PASSED          [ 53%]
+tests/test_reports.py::test_coverage_keeps_zero_markets PASSED           [ 60%]
+tests/test_reports.py::test_edge_additional_missing_months PASSED        [ 66%]
+tests/test_reports.py::test_edge_no_missing_month_gives_no_result PASSED [ 73%]
+tests/test_workflow.py::test_duplicate_filing_and_queue_order PASSED     [ 80%]
+tests/test_workflow.py::test_concurrent_resolution PASSED                [ 86%]
+tests/test_workflow.py::test_forced_failure_rolls_back PASSED            [ 93%]
+tests/test_workflow.py::test_manual_sql_is_audited_and_price_unchanged PASSED [100%]
+
+============================== 15 passed in 5.49s ==============================

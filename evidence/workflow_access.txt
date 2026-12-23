@@ -1,0 +1,13 @@
+obs=47569
+opened case 1
+observation already has open case 1
+case_id  priority  opened               market      month    price  reason                                                                                       
+-------  --------  -------------------  ----------  -------  -----  ---------------------------------------------------------------------------------------------
+1        high      2026-12-22 07:51:06  Wolenchiti  2025-01  240    Yabelo (479) has no actual oil price for 2025-01; related Wolenchiti price for the same month
+resolved
+case_id  obs_id  status    priority  reason                                                                                         decision               decision_reason                                                    reviewer       resolved_at        
+-------  ------  --------  --------  ---------------------------------------------------------------------------------------------  ---------------------  -----------------------------------------------------------------  -------------  -------------------
+1        47569   resolved  high      Yabelo (479) has no actual oil price for 2025-01; related Wolenchiti price for the same month  Insufficient evidence  No qualifying Yabelo observation for January 2025 in the snapshot  reviewer_user  2026-12-22 07:51:06
+database error: permission denied for table review_case
+ERROR:  permission denied for table price_observation
+ERROR:  permission denied for table case_audit

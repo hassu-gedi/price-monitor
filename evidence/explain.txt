@@ -1,0 +1,105 @@
+===== BEFORE =====
+Sort  (cost=815.04..815.21 rows=70 width=44) (actual time=1.611..1.615 rows=70 loops=1)
+  Sort Key: (count(DISTINCT o.obs_month)) DESC, m.name
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=1046
+  ->  GroupAggregate  (cost=810.62..812.89 rows=70 width=44) (actual time=1.518..1.578 rows=70 loops=1)
+        Group Key: m.market_id
+        Buffers: shared hit=1046
+        ->  Sort  (cost=810.62..810.79 rows=70 width=23) (actual time=1.512..1.524 rows=259 loops=1)
+              Sort Key: m.market_id, o.obs_month
+              Sort Method: quicksort  Memory: 37kB
+              Buffers: shared hit=1046
+              ->  Nested Loop Left Join  (cost=9.53..808.47 rows=70 width=23) (actual time=0.063..1.463 rows=259 loops=1)
+                    Buffers: shared hit=1046
+                    ->  Hash Join  (cost=8.96..17.10 rows=70 width=12) (actual time=0.040..0.094 rows=70 loops=1)
+                          Hash Cond: (m.market_id = market.market_id)
+                          Buffers: shared hit=8
+                          ->  Seq Scan on market m  (cost=0.00..7.27 rows=327 width=12) (actual time=0.002..0.023 rows=327 loops=1)
+                                Buffers: shared hit=4
+                          ->  Hash  (cost=8.09..8.09 rows=70 width=4) (actual time=0.033..0.034 rows=70 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                Buffers: shared hit=4
+                                ->  Seq Scan on market  (cost=0.00..8.09 rows=70 width=4) (actual time=0.003..0.026 rows=70 loops=1)
+                                      Filter: (admin1 = 'Oromia'::text)
+                                      Rows Removed by Filter: 257
+                                      Buffers: shared hit=4
+                    ->  Nested Loop  (cost=0.56..11.30 rows=1 width=15) (actual time=0.003..0.019 rows=3 loops=70)
+                          Buffers: shared hit=1038
+                          ->  Nested Loop  (cost=0.56..9.09 rows=1 width=19) (actual time=0.002..0.006 rows=3 loops=70)
+                                Buffers: shared hit=831
+                                ->  Index Scan using one_price_per_series_month on price_observation o  (cost=0.42..6.91 rows=1 width=19) (actual time=0.002..0.003 rows=3 loops=70)
+                                      Index Cond: ((market_id = m.market_id) AND (commodity_id = '96'::smallint) AND (obs_month >= '2025-01-01'::date) AND (obs_month <= '2025-12-01'::date) AND (unit = 'L'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text))
+                                      Filter: ((NOT is_test) AND (priceflag = ANY ('{actual}'::text[])))
+                                      Buffers: shared hit=417
+                                ->  Index Only Scan using market_pkey on market m_1  (cost=0.15..2.16 rows=1 width=4) (actual time=0.001..0.001 rows=1 loops=207)
+                                      Index Cond: (market_id = o.market_id)
+                                      Heap Fetches: 207
+                                      Buffers: shared hit=414
+                          ->  Seq Scan on commodity c  (cost=0.00..2.20 rows=1 width=4) (actual time=0.002..0.004 rows=1 loops=207)
+                                Filter: (commodity_id = '96'::smallint)
+                                Rows Removed by Filter: 95
+                                Buffers: shared hit=207
+Planning:
+  Buffers: shared hit=30
+Planning Time: 0.397 ms
+Execution Time: 1.648 ms
+
+===== AFTER =====
+Sort  (cost=556.60..556.78 rows=70 width=44) (actual time=0.619..0.624 rows=70 loops=1)
+  Sort Key: (count(DISTINCT o.obs_month)) DESC, m.name
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=98
+  ->  GroupAggregate  (cost=552.18..554.46 rows=70 width=44) (actual time=0.519..0.580 rows=70 loops=1)
+        Group Key: m.market_id
+        Buffers: shared hit=98
+        ->  Sort  (cost=552.18..552.36 rows=70 width=23) (actual time=0.512..0.526 rows=259 loops=1)
+              Sort Key: m.market_id, o.obs_month
+              Sort Method: quicksort  Memory: 37kB
+              Buffers: shared hit=98
+              ->  Hash Right Join  (cost=36.49..550.04 rows=70 width=23) (actual time=0.201..0.440 rows=259 loops=1)
+                    Hash Cond: (o.market_id = m.market_id)
+                    Buffers: shared hit=98
+                    ->  Nested Loop  (cost=18.52..531.98 rows=13 width=15) (actual time=0.081..0.276 rows=331 loops=1)
+                          Buffers: shared hit=90
+                          ->  Seq Scan on commodity c  (cost=0.00..2.20 rows=1 width=4) (actual time=0.003..0.005 rows=1 loops=1)
+                                Filter: (commodity_id = '96'::smallint)
+                                Rows Removed by Filter: 95
+                                Buffers: shared hit=1
+                          ->  Hash Join  (cost=18.52..529.65 rows=13 width=19) (actual time=0.076..0.241 rows=331 loops=1)
+                                Hash Cond: (o.market_id = m_1.market_id)
+                                Buffers: shared hit=89
+                                ->  Bitmap Heap Scan on price_observation o  (cost=7.16..518.26 rows=13 width=19) (actual time=0.023..0.143 rows=331 loops=1)
+                                      Recheck Cond: ((commodity_id = '96'::smallint) AND (obs_month >= '2025-01-01'::date) AND (obs_month <= '2025-12-01'::date))
+                                      Filter: ((NOT is_test) AND (priceflag = ANY ('{actual}'::text[])) AND (unit = 'L'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text))
+                                      Heap Blocks: exact=82
+                                      Buffers: shared hit=85
+                                      ->  Bitmap Index Scan on idx_obs_series_month  (cost=0.00..7.16 rows=229 width=0) (actual time=0.012..0.012 rows=331 loops=1)
+                                            Index Cond: ((commodity_id = '96'::smallint) AND (obs_month >= '2025-01-01'::date) AND (obs_month <= '2025-12-01'::date))
+                                            Buffers: shared hit=3
+                                ->  Hash  (cost=7.27..7.27 rows=327 width=4) (actual time=0.051..0.051 rows=327 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 20kB
+                                      Buffers: shared hit=4
+                                      ->  Seq Scan on market m_1  (cost=0.00..7.27 rows=327 width=4) (actual time=0.002..0.024 rows=327 loops=1)
+                                            Buffers: shared hit=4
+                    ->  Hash  (cost=17.10..17.10 rows=70 width=12) (actual time=0.115..0.116 rows=70 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                          Buffers: shared hit=8
+                          ->  Hash Join  (cost=8.96..17.10 rows=70 width=12) (actual time=0.039..0.107 rows=70 loops=1)
+                                Hash Cond: (m.market_id = market.market_id)
+                                Buffers: shared hit=8
+                                ->  Seq Scan on market m  (cost=0.00..7.27 rows=327 width=12) (actual time=0.002..0.022 rows=327 loops=1)
+                                      Buffers: shared hit=4
+                                ->  Hash  (cost=8.09..8.09 rows=70 width=4) (actual time=0.034..0.034 rows=70 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                      Buffers: shared hit=4
+                                      ->  Seq Scan on market  (cost=0.00..8.09 rows=70 width=4) (actual time=0.003..0.026 rows=70 loops=1)
+                                            Filter: (admin1 = 'Oromia'::text)
+                                            Rows Removed by Filter: 257
+                                            Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=30
+Planning Time: 0.457 ms
+Execution Time: 0.660 ms
+
+identical results: True (70 rows)

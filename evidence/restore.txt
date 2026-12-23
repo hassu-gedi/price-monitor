@@ -1,0 +1,10 @@
+market                   source=    327 restored=    327
+commodity                source=     96 restored=     96
+price_observation        source=  66125 restored=  66125
+import_run               source=      2 restored=      2
+import_rejection         source=      0 restored=      0
+review_case              source=      1 restored=      1
+case_audit               source=      1 restored=      1
+monthly_series_summary   source=   7741 restored=   7741
+review history rows: 1 identical: True
+all counts identical: True
