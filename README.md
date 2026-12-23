@@ -48,6 +48,8 @@ Output from our runs is in `evidence/`.
 | (name) | reports and group rule: `app/reports.sql` | `tests/test_reports.py` |
 | (name) | review workflow, triggers, locking: `app/cases.py` | `tests/test_workflow.py` |
 | (name) | roles, index plan, restore: `sql/02_roles.sql`, `scripts/` | `tests/test_access.py` |
+| (name) | roles, index plan, restore: `sql/02_roles.sql`, `scripts/` | `tests/test_access.py` |
+
 
 ## Data credit
 World Food Programme Price Database via HDX, CC BY 3.0 IGO. See `data/Data_Source.txt`.
